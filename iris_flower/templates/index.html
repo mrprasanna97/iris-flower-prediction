@@ -1,0 +1,29 @@
+<!DOCTYPE html>
+<html>
+<head>
+    <title>IRIS FLOWER PREDICTION</title>
+    <link rel="stylesheet" href="{{ url_for('static', filename='style.css') }}">
+</head>
+<body>
+
+    <h1>IRIS FLOWER PREDICTION</h1>
+    <p><strong>Enter the flower measurements to predict its species.</strong></p>
+
+    <form method="POST">
+        <input type="number" step="any" name="sepal_length" placeholder="Sepal Length" required>
+
+        <input type="number" step="any" name="sepal_width" placeholder="Sepal Width" required>
+
+        <input type="number" step="any" name="petal_length" placeholder="Petal Length" required>
+
+        <input type="number" step="any" name="petal_width" placeholder="Petal Width" required>
+
+        <button type="submit">PREDICT SPECIES</button>
+    </form>
+
+    {% if prediction %}
+        <h2>Predicted Species: {{ prediction }}</h2>
+    {% endif %}
+
+</body>
+</html>
